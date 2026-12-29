@@ -1,0 +1,30 @@
+# Workspace scratch files and Python caches
+/.AIWorkSpace/tasks/*/tmp/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+
+# Blender backups
+*.blend[0-9]*
+*.blend@
+*.blend~
+
+# Unreal Engine generated files
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+
+# Local editor and OS files
+.vs/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
