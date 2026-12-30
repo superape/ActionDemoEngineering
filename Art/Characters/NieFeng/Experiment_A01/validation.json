@@ -1,0 +1,149 @@
+{
+  "blend": "NF_A01.blend",
+  "summary": {
+    "tris_by_lod": {
+      "0": 105847
+    },
+    "fail": [],
+    "warn": []
+  },
+  "objects": [
+    {
+      "name": "CH_NF_Panels",
+      "type": "MESH",
+      "warn": [],
+      "fail": [],
+      "info": {
+        "tris_evaluated": 18852,
+        "verts_evaluated": 11113,
+        "verts": 11113,
+        "faces": 18852,
+        "boundary_edges": 4296,
+        "nonmanifold_edges": 0,
+        "islands": 28,
+        "flipped_vs_recalc": 1488,
+        "uv_loops_outside_0_1": 0,
+        "materials": [
+          "PBR • Split robe.001"
+        ],
+        "modifiers": [
+          "ARMATURE:Skin"
+        ],
+        "skin": {
+          "armature": "NF_Probe",
+          "unweighted": 0,
+          "over_influences": 0,
+          "not_normalised": 0,
+          "tiny_weights": 0,
+          "orphan_groups": []
+        }
+      }
+    },
+    {
+      "name": "CH_NF_Body",
+      "type": "MESH",
+      "warn": [],
+      "fail": [],
+      "info": {
+        "tris_evaluated": 45000,
+        "verts_evaluated": 24336,
+        "verts": 24336,
+        "faces": 45000,
+        "boundary_edges": 4726,
+        "nonmanifold_edges": 0,
+        "islands": 39,
+        "flipped_vs_recalc": 18241,
+        "uv_loops_outside_0_1": 0,
+        "materials": [
+          "PBR • robe.001"
+        ],
+        "modifiers": [
+          "ARMATURE:Skin"
+        ],
+        "skin": {
+          "armature": "NF_Probe",
+          "unweighted": 0,
+          "over_influences": 0,
+          "not_normalised": 0,
+          "tiny_weights": 0,
+          "orphan_groups": []
+        }
+      }
+    },
+    {
+      "name": "CH_NF_Head",
+      "type": "MESH",
+      "warn": [],
+      "fail": [],
+      "info": {
+        "tris_evaluated": 25996,
+        "verts_evaluated": 13703,
+        "verts": 13703,
+        "faces": 25996,
+        "boundary_edges": 1422,
+        "nonmanifold_edges": 0,
+        "islands": 7,
+        "flipped_vs_recalc": 11,
+        "uv_loops_outside_0_1": 0,
+        "materials": [
+          "PBR • head.002"
+        ],
+        "modifiers": [
+          "ARMATURE:Skin"
+        ],
+        "skin": {
+          "armature": "NF_Probe",
+          "unweighted": 0,
+          "over_influences": 0,
+          "not_normalised": 0,
+          "tiny_weights": 0,
+          "orphan_groups": []
+        }
+      }
+    },
+    {
+      "name": "CH_NF_Hair",
+      "type": "MESH",
+      "warn": [],
+      "fail": [],
+      "info": {
+        "tris_evaluated": 15999,
+        "verts_evaluated": 9181,
+        "verts": 9181,
+        "faces": 15999,
+        "boundary_edges": 3119,
+        "nonmanifold_edges": 0,
+        "islands": 32,
+        "flipped_vs_recalc": 170,
+        "uv_loops_outside_0_1": 0,
+        "materials": [
+          "PBR • Obsidian.001"
+        ],
+        "modifiers": [
+          "ARMATURE:Skin"
+        ],
+        "skin": {
+          "armature": "NF_Probe",
+          "unweighted": 0,
+          "over_influences": 0,
+          "not_normalised": 0,
+          "tiny_weights": 0,
+          "orphan_groups": []
+        }
+      }
+    },
+    {
+      "name": "NF_Probe",
+      "type": "ARMATURE",
+      "warn": [],
+      "fail": [],
+      "info": {
+        "bones": 20,
+        "deform_bones": 20,
+        "roots": [
+          "root"
+        ]
+      }
+    }
+  ]
+}

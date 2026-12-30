@@ -1,0 +1,14 @@
+{
+  "meshes": 77,
+  "evaluated_mesh_triangles": 3173596,
+  "hair": 34253,
+  "groom_points": 1438626,
+  "z_min_m": 0.0,
+  "z_max_m": 1.8297666311264038,
+  "images": [
+    "NF_Head_F00.png",
+    "NF_Head_L90.png"
+  ],
+  "actions": 0,
+  "armatures": 0
+}

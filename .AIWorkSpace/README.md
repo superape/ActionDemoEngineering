@@ -6,6 +6,8 @@
 
 | 任务 ID | 范围 | 接手 | 追溯 |
 | --- | --- | --- | --- |
+| niefeng-head | 聂风 R04 · 全身高模精修 | [当前状态](tasks/niefeng-head/STATE.md) | [工作日志](tasks/niefeng-head/LOG.md) |
+| niefeng-a | 聂风实验 A · 历史变形测试 | [当前状态](tasks/niefeng-a/STATE.md) | [工作日志](tasks/niefeng-a/LOG.md) |
 | materials-collection | 影视与漫画参考素材收集、筛选及复核 | [当前状态](tasks/materials-collection/STATE.md) | [工作日志](tasks/materials-collection/LOG.md) |
 | blender-character | Blender 角色建模、绑定与示例动画 | [当前状态](tasks/blender-character/STATE.md) | [工作日志](tasks/blender-character/LOG.md) |
 | git-baseline | Git 初始提交与 LFS 配置 | [当前状态](tasks/git-baseline/STATE.md) | [工作日志](tasks/git-baseline/LOG.md) |

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>聂风 · R01 全身高模</title>
+<style>
+*{box-sizing:border-box}body{background:#191b1e;color:#eeebe3;margin:0 auto;max-width:1560px;padding:20px clamp(14px,3vw,50px);font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+header,nav,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px}h1{font:normal clamp(26px,2.5vw,40px)/1.35 serif;margin:0 8px 0 0}small{font-size:12px;letter-spacing:2px;color:#cba97c}
+header a{margin-left:auto}a{color:#dfc8a0}nav{margin:17px 0}button{cursor:pointer;font:inherit;background:#2b3035;color:#deddd8;border:0;border-radius:3px;padding:7px 15px}
+button[aria-pressed=true],button:hover{background:#dac3a0;color:#211f1c}main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}figure{margin:0;background:#292d30}img{display:block;object-fit:contain;width:100%;height:clamp(460px,69vh,1110px);background:#222629}figcaption{padding:8px 15px;font-size:14px}footer{color:#b6b9b9;padding-top:13px}footer span{margin-right:auto}
+@media(max-width:700px){main{grid-template-columns:1fr!important}img{height:auto;max-height:92vh}nav{gap:4px}button{padding:6px 9px}small{display:none}}
+</style>
+<header><h1>聂风　全身高模</h1><small>R01　·　A POSE</small><a href="NF_R01.blend">Blender 源工程 ↗</a></header>
+<nav></nav><main></main>
+<footer><span>点击图片查看原尺寸　·　左右方向键切换</span><span>网格约 317 万三角面　/　34,253 条发丝曲线</span></footer>
+<script>
+const root='../../../../Initialization/ConceptArt/NieFeng/Approved/';
+const views=[
+['三视图',['Front','正面'],['Side','侧面'],['Back','背面']],
+['转向',['Turn','左前视角'],['Rear','右后视角']],
+['正面对照',['@APose_01/NieFeng_APose_Front','原画 · 无风 A Pose'],['Front','R01 · 正面']],
+['侧面对照',['@APose_01/NieFeng_APose_Left','原画 · 侧面'],['Side','R01 · 侧面']],
+['背面对照',['@APose_01/NieFeng_APose_Back','原画 · 背面'],['Back','R01 · 背面']],
+['面部与发型',['@NF_Front_01','原画 · 披发正面'],['Head','R01 · 披发正面']],
+['侧前神态',['@NF_FaceMaster_03_2','原画 · V3.2'],['Portrait','R01 · 侧前近景']],
+['灰模',['Clay','全身结构'],['HeadClay','头部结构']]];
+const nav=document.querySelector('nav'),stage=document.querySelector('main');
+let current=0;
+function show(i){
+ current=(i+views.length)%views.length;
+ const list=views[current].slice(1);stage.replaceChildren();stage.style.gridTemplateColumns='repeat('+list.length+',minmax(0,1fr))';
+ list.forEach(([k,title])=>{
+ const figure=document.createElement('figure'),a=document.createElement('a'),img=new Image(),caption=document.createElement('figcaption');
+ img.alt=caption.textContent=title;
+ a.href=img.src=(k[0]=='@'?root+k.slice(1):'Review/NF_'+k)+'.png';
+ a.append(img);figure.append(a,caption);stage.append(figure);
+ });
+ [...nav.children].forEach((b,j)=>b.setAttribute('aria-pressed',j==current));
+}
+views.forEach(([name],i)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>show(i);nav.append(b)});
+document.onkeydown=e=>{if(e.key=='ArrowLeft')show(current-1);if(e.key=='ArrowRight')show(current+1)};show(0)
+</script></html>

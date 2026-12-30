@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>聂风 · A01 形变评审</title>
+<style>
+*{box-sizing:border-box}body{margin: auto;padding:3vw;max-width:1450px;background:#131819;color:#e9e8dd;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(24px,3vw,42px);font-weight:500;line-height:1.2;margin:8px auto 10px 0}small,a,em{color:#e3c394;font-style:normal}small{letter-spacing:.18em}header a{padding:6px 12px;border:1px solid #927c5f;text-decoration:none}
+nav{margin:18px 0 14px;gap:6px}button{color:#ccd3cd;border:0;background:#273132;padding:10px 17px;font:inherit;cursor:pointer;border-radius:4px}button[aria-pressed=true],button:hover{color:#1b2324;background:#e3c394}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}figure{margin:0;min-width:0;background:radial-gradient(ellipse at 50% 43%,#919696,#4d585b);display:flex;flex-direction:column}img{width:100%;height:clamp(320px,56vh,760px);object-fit:contain}figcaption{padding:9px 15px;background:#253031;color:#eef1ef}
+p{margin:10px 0;color:#c0cdcb}article{border-left:3px solid #dba276;padding:8px 15px;background:#222c2e;margin:15px 0}footer{font-size:14px;color:#96aaa8}#stats{color:#e3c394;font-size:15px}
+@media(max-width:740px){section{grid-template-columns:1fr}button{padding:7px 11px}img{height:390px}}
+</style>
+<small>CHARACTER STUDY　 /　 A01　 ·　 2026.12.29</small>
+<header><h1>聂风　形变评审</h1><a href="NF_A01.blend">Blender 工程</a><a href="NF_A01.glb">静态绑定 GLB</a></header>
+<p>105,847 三角面　 /　 20 骨　 /　 8 张打包贴图　 /　 <em>需返工 · 仅供实验</em></p>
+<nav id="tabs"></nav>
+<section id="gallery"></section>
+<article><div id="stats"></div><div id="note"></div></article>
+<footer>左右方向键切换 · 点击图像查看原尺寸　|　高低模对照均省略独立细发。相交对数包含接缝与贴合区域，仅用于定位问题。</footer>
+<script>
+const ref='../../../../Initialization/ConceptArt/NieFeng/Approved/';
+const pages=[
+['高侧踢','Kick','髋部折叠，袍片随大腿抬升，下缘出现细长的悬空布条。需用独立布片和辅助骨重新测试。','袍片最大边长倍率 10.68 → 2.06　·　相交三角形对 1,544 → 1,915'],
+['提膝','Knee','侧面可见腰带下方的布片翘起，膝盖外侧有挤压。','袍片最大边长倍率 7.77 → 2.77　·　相交三角形对 3,420 → 2,803'],
+['深蹲','Squat','脚底保持贴地。膝窝和前襟有挤压，少数短边拉伸恶化。','袍片最大边长倍率 2.61 → 5.52　·　相交三角形对 3,607 → 3,156'],
+['扭腰','Twist','腰带附近出现扭曲，手臂与躯干接缝要复查。头发随头部刚性旋转。','袍片最大边长倍率 1.62 → 2.98　·　相交三角形对 585 → 689'],
+['站姿','Rest','脚底、前后衣片与发根是静态检查重点。','静态相交三角形对 583 → 569'],
+['面部参考','face','左侧使用已审核的面部标准。眼睑、发际线和唇形应直接与参考图核对。','V3.2 与实验低模 · 视角及裁切不同，仅作视觉比较',ref+'NF_FaceMaster_03_2.png'],
+['全身参考','front','对照人物比例、肩宽与服饰。实验保留了 HP02 的大形和既有造型偏差。','原画与实验低模 · 未作像素配准',ref+'APose_01/NieFeng_APose_Front.png'],
+...['face','front','side','back'].map((v,i)=>[['面部减面','正面','侧面','背面'][i],v,'轮廓重合说明减面保留了高模大形。它无法衡量角色相似度，低模的发束高光和眼周明暗仍有差异。','HP02 / A01 同机位轮廓 IoU　'+['99.77%','99.75%','99.82%','99.74%'][i], 'Review/HIGH-'+v+'.png'])];
+let current=0;
+function show(i){
+ current=(i+pages.length)%pages.length;
+ const [title,k,n,s,a]=pages[current],g=document.getElementById('gallery');g.replaceChildren();
+ const url=a?[a,'Review/LOW-'+k+'.png']:['Review/'+k+'.png','Review/'+k+'Right.png'];
+ const labels=a?[a.startsWith(ref)?'已审核参考图':'HP02 · 参考高模','A01 · 实验低模']:['斜视 · '+title,'侧视 · '+title];
+ url.forEach((src,j)=>{const f=document.createElement('figure'),c=document.createElement('figcaption'),l=document.createElement('a'),im=new Image();l.href=im.src=src;im.alt=c.textContent=labels[j];l.append(im);f.append(l,c);g.append(f)});
+ document.querySelector('#stats').textContent=s;document.querySelector('#note').textContent=n;
+ document.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===current))
+}
+pages.forEach(([t],j)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>show(j);document.querySelector('nav').append(b)});
+document.onkeydown=e=>{if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1)};show(0);
+</script></html>

@@ -1,0 +1,137 @@
+{
+  "Rest": {
+    "CH_NF_Panels": [
+      0,
+      0,
+      1.0
+    ],
+    "CH_NF_Body": [
+      0,
+      0,
+      1.0
+    ],
+    "boot_z_mm": [
+      0.1,
+      0.2
+    ],
+    "CH_NF_Head": [
+      0,
+      0,
+      1.0
+    ],
+    "CH_NF_Hair": [
+      0,
+      0,
+      1.0
+    ],
+    "panel_body_triangle_pairs": 583
+  },
+  "Squat": {
+    "CH_NF_Panels": [
+      1904,
+      1101,
+      2.61
+    ],
+    "CH_NF_Body": [
+      654,
+      330,
+      20.3
+    ],
+    "boot_z_mm": [
+      0.1,
+      0.2
+    ],
+    "CH_NF_Head": [
+      0,
+      0,
+      1.0
+    ],
+    "CH_NF_Hair": [
+      0,
+      0,
+      1.0
+    ],
+    "panel_body_triangle_pairs": 3607
+  },
+  "Knee": {
+    "CH_NF_Panels": [
+      2597,
+      417,
+      7.77
+    ],
+    "CH_NF_Body": [
+      452,
+      160,
+      9.57
+    ],
+    "boot_z_mm": [
+      517.5,
+      0.2
+    ],
+    "CH_NF_Head": [
+      0,
+      0,
+      1.0
+    ],
+    "CH_NF_Hair": [
+      0,
+      0,
+      1.0
+    ],
+    "panel_body_triangle_pairs": 3420
+  },
+  "Kick": {
+    "CH_NF_Panels": [
+      1625,
+      887,
+      10.68
+    ],
+    "CH_NF_Body": [
+      1381,
+      348,
+      26.04
+    ],
+    "boot_z_mm": [
+      1254.0,
+      0.2
+    ],
+    "CH_NF_Head": [
+      0,
+      0,
+      1.0
+    ],
+    "CH_NF_Hair": [
+      0,
+      0,
+      1.0
+    ],
+    "panel_body_triangle_pairs": 1544
+  },
+  "Twist": {
+    "CH_NF_Panels": [
+      100,
+      0,
+      1.62
+    ],
+    "CH_NF_Body": [
+      51,
+      0,
+      1.65
+    ],
+    "boot_z_mm": [
+      0.1,
+      0.2
+    ],
+    "CH_NF_Head": [
+      0,
+      0,
+      1.0
+    ],
+    "CH_NF_Hair": [
+      0,
+      0,
+      1.0
+    ],
+    "panel_body_triangle_pairs": 585
+  }
+}

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>聂风 · R03 全身高模</title>
+<style>
+:root{color-scheme:dark;--paper:#eee9e1;--ink:#191b1e;--gold:#d9b889;--line:#393b3f;--fig:clamp(440px,calc(100dvh - 240px),1240px)}
+*{box-sizing:border-box}
+body{margin:auto;padding:16px clamp(14px,3.8vw,74px) 22px;max-width:1780px;background:var(--ink);color:var(--paper);font:15px/1.6 "Microsoft YaHei",system-ui,sans-serif}
+header,nav,footer,aside,figcaption{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+h1{font:normal clamp(26px,2.5vw,44px) serif;letter-spacing:.15em;margin:0 6px 0 0}
+header{border-bottom:1px solid var(--line);padding-bottom:13px}
+header a{margin-left:auto}small{letter-spacing:.16em;color:var(--gold)}
+a{color:var(--gold);text-underline-offset:4px}nav{gap:6px;margin:14px 0}
+button{border:1px solid transparent;cursor:pointer;border-radius:3px;padding:6px 12px;background:#292e31;color:#dedddb;font:inherit}
+button:hover{border-color:var(--gold)}button[aria-pressed=true]{background:#dcc29d;color:#211d17}
+main{display:grid;gap:10px}figure{margin:0;min-width:0;background:#23272a}
+figcaption{padding:7px 13px;justify-content:space-between;font-size:14px}
+img{width:100%;height:var(--fig);object-fit:contain;display:block;background:#24272a}
+aside{margin:8px 0;gap:14px}aside[hidden]{display:none}input{accent-color:var(--gold);flex:1;cursor:ew-resize}
+footer{color:#acb0b1;font-size:13px;padding-top:9px}footer span{margin-right:auto}
+.pair{position:relative;--cut:50%;overflow:hidden}.pair img+img{position:absolute;inset:0;clip-path:inset(0 0 0 var(--cut))}
+.pair:after{content:'';position:absolute;left:var(--cut);top:0;bottom:0;width:1px;background:#fff9e3aa}
+@media(max-width:740px){main{grid-template-columns:1fr!important}small{display:none}nav{gap:5px}button{padding:5px 8px;font-size:13px}:root{--fig:70dvh}aside{gap:5px}aside span{font-size:12px}body{padding-top:12px}}
+</style>
+<header><h1>聂风</h1><small>R03　/　全身静态高模　·　无风 A POSE</small><a href="NF_R03.blend">Blender 源工程 ↗</a></header>
+<nav aria-label="查看角度"></nav>
+<main></main>
+<aside hidden><span id="before"></span><input aria-label="左右图分界线" type="range" min="0" max="100" value="50"><span id="after"></span><button id="layout">并排显示</button></aside>
+<footer><span>点击图像查看原尺寸　·　方向键切换视图</span>约 514 万三角面　/　35,584 条发丝　<a href="README.md">自检记录</a></footer>
+<script>
+const root='../../../../Initialization/ConceptArt/NieFeng/Approved/';
+const views=[
+ ['全身',['Turn','侧前'],['Front','正面'],['Rear','侧后']],
+ ['三视图',['Front','正面'],['Side','侧面'],['Back','背面']],
+ ['原画正面',['@APose_01/NieFeng_APose_Front','原画 · 无风 A Pose'],['Front','R03 · 正面']],
+ ['原画侧面',['@APose_01/NieFeng_APose_Left','原画 · 侧面'],['Side','R03 · 侧面']],
+ ['原画背面',['@APose_01/NieFeng_APose_Back','原画 · 背面'],['Back','R03 · 背面']],
+ ['披发正面',['@NF_Front_01','原画 · 披发'],['Head','R03 · 正面']],
+ ['面部基准',['@NF_FaceMaster_03_2','原画 · V3.2'],['Portrait','R03 · 侧前']],
+ ['灰模',['Clay','全身结构'],['HeadClay','头颈结构']],
+ ['换光检查',['Portrait','右侧主光'],['Relight','左侧主光']],
+ ['全身变化',['#Turn','R02 · 侧前'],['Turn','R03 · 侧前']],
+ ['侧影变化',['#Side','R02 · 侧面'],['Side','R03 · 侧面']],
+ ['脸型变化',['#Head','R02 · 正面'],['Head','R03 · 正面']],
+ ['神态变化',['#Portrait','R02 · 侧前'],['Portrait','R03 · 侧前']]
+];
+const find=s=>document.querySelector(s),create=s=>document.createElement(s);
+const stage=find('main'),nav=find('nav'),bar=find('aside'),split=find('input'),layout=find('#layout');
+let current=0,overlay=false;
+function url(key){
+ if(key[0]==='@')return root+key.slice(1)+'.png';
+ if(key[0]==='#')return '../Highpoly_R02/Review/NF_'+key.slice(1)+'.png';
+ return 'Review/NF_'+key+'.png';
+}
+function picture([key,label]){
+ const a=create('a'),img=new Image(),fig=create('figure'),caption=create('figcaption');
+ a.href=img.src=url(key);img.alt=label;caption.textContent=label;a.append(img);fig.append(a,caption);
+ return fig;
+}
+function show(i,stack=false){
+ current=(i+views.length)%views.length;
+ const list=views[current].slice(1);
+ const canCompare=list[0][0].startsWith('#')||list[1][0]==='Relight';
+ bar.hidden=!canCompare;overlay=stack&&canCompare;
+ layout.textContent=overlay?'并排显示':'滑动对比';
+ split.hidden=!overlay;find('#before').textContent=overlay?list[0][1]:'两幅图使用相同机位';
+ find('#after').textContent=overlay?list[1][1]:'';
+ stage.replaceChildren();
+ stage.style.gridTemplateColumns='repeat('+(overlay?1:list.length)+',minmax(0,1fr))';
+ if(overlay){
+  const fig=create('figure'),panel=create('div'),cap=create('figcaption');
+  panel.className='pair';
+  list.forEach(([k,t])=>{
+   const a=create('a'),img=new Image();a.href=img.src=url(k);a.textContent=t+' ↗';img.alt=t;panel.append(img);cap.append(a);
+  });
+  split.value=50;split.oninput=()=>panel.style.setProperty('--cut',split.value+'%');fig.append(panel,cap);stage.append(fig);
+ }else list.forEach(v=>stage.append(picture(v)));
+ [...nav.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===current));
+}
+layout.onclick=()=>show(current,!overlay);
+views.forEach(([title],i)=>{let b=create('button');b.textContent=title;b.onclick=()=>show(i);nav.append(b)});
+document.onkeydown=e=>{
+ if(e.target===split)return;
+ if(e.key==='ArrowLeft')show(current-1);
+ if(e.key==='ArrowRight')show(current+1);
+};show(0);
+</script>
+</html>

@@ -1,0 +1,15 @@
+{
+  "meshes": 95,
+  "evaluated_mesh_triangles": 4674770,
+  "hair": 29035,
+  "groom_points": 1219470,
+  "z_min_m": 0.0,
+  "z_max_m": 1.8242721557617188,
+  "images": [
+    "NF_Head_F00.png",
+    "NF_Head_L90.png",
+    "NieFeng_APose_Front.png"
+  ],
+  "actions": 0,
+  "armatures": 0
+}

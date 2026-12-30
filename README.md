@@ -1,14 +1,18 @@
 # ActionDemoEngineering
 
-武侠动作游戏 Demo 的前期制作工程。首个目标是验证单场 Boss 战。聂风首版原画已通过评审，影视参考资料仍在核对中。仓库中还没有可启动的游戏工程。
+武侠动作游戏 Demo 的前期制作工程。首个目标是验证单场 Boss 战。当前版本为聂风 R04 全身静态高模，尚在精修。仅聂风高模和已审核参考图可作为制作输入，高模只供参考，其他旧资产和动画均弃用。仓库中还没有可启动的游戏工程。
 
 ## 从这里开始
 
-- **聂风静态高模 HP02 · 已通过**：[Blender 工程与分件说明](Art/Characters/NieFeng/Highpoly_v02/README.md) · [评审总览](Art/Characters/NieFeng/Highpoly_v02/Review/NF_Review.jpg) · [头部五视图对照](Art/Characters/NieFeng/Highpoly_v02/Review/NF_HeadCompare.jpg)。
+- **聂风 R04 · 全身静态高模精修**　[原画与模型对照](Art/Characters/NieFeng/Highpoly_R04/Review.html) · [工程说明](Art/Characters/NieFeng/Highpoly_R04/README.md) · [当前交接](.AIWorkSpace/tasks/niefeng-head/STATE.md)
+
+- **[历史变形实验 A01](Art/Characters/NieFeng/Experiment_A01/README.md)** · [姿势与参考图对照](Art/Characters/NieFeng/Experiment_A01/Review.html) · [实验交接](.AIWorkSpace/tasks/niefeng-a/STATE.md)。低模与绑定试验已完成，形变仍需返工。
+
+- **聂风静态高模 HP02 · 历史参考**：[Blender 工程与分件说明](Art/Characters/NieFeng/Highpoly_v02/README.md) · [评审总览](Art/Characters/NieFeng/Highpoly_v02/Review/NF_Review.jpg) · [头部五视图对照](Art/Characters/NieFeng/Highpoly_v02/Review/NF_HeadCompare.jpg)。
 
 - **查看角色档案**：[聂风 · 人物背景与原画《风起之前》](Initialization/ConceptArt/NieFeng/聂风_人物背景.md)。
 - **聂风原画**：[版本索引](Initialization/ConceptArt/NieFeng/README.md) · [V3.2 正式面部基准](Initialization/ConceptArt/NieFeng/Approved/NF_FaceMaster_03_2.png) · [分件高模方案](Initialization/聂风_面部与分件高模方案.md)。
-- **查看美术资料**：[素材交接单](.AIWorkSpace/tasks/materials-collection/STATE.md) 列出四类图集、质量问题和复核顺序。参考范围为马荣成漫画《风云》、1998 年电影与 2002 年电视剧。
+- **历史资料，已弃用**：[素材交接单](.AIWorkSpace/tasks/materials-collection/STATE.md) 列出四类图集、质量问题和复核顺序。参考范围为马荣成漫画《风云》、1998 年电影与 2002 年电视剧。
 - **接手工作**：先读 [AGENTS.md](AGENTS.md)，再按 [工作区索引](.AIWorkSpace/README.md) 进入对应任务。无需依赖聊天记录。
 - **核查素材**：在项目根目录运行 `python -X utf8 .AgentHub/tools/check_materials.py`（Python 3.10+、Pillow）。脚本只读，检查图片解码、清单匹配、重复文件和像素尺寸；人物与场景需人工看图确认。
 
